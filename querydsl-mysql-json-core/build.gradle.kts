@@ -2,14 +2,6 @@ plugins {
     `java-library`
 }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-}
-
 dependencies {
     // OpenFeign QueryDSL Core (maintained fork)
     api("io.github.openfeign.querydsl:querydsl-core:7.1")
@@ -46,5 +38,4 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
-    systemProperty("test.mysql.image", System.getProperty("test.mysql.image", "mysql:8.0.33"))
 }

@@ -4,14 +4,6 @@ plugins {
 
 val springBootVersion = providers.gradleProperty("springBootVersion").orElse("4.1.0")
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-}
-
 dependencies {
     // Core module
     api(project(":querydsl-mysql-json-core"))

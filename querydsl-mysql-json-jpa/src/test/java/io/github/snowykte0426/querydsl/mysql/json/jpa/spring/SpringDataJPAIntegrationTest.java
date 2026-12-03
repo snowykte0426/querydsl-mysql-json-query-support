@@ -33,8 +33,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SpringDataJPAIntegrationTest {
 
     @Container
-    static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:8.0.33").withDatabaseName("testdb")
-            .withUsername("test").withPassword("test")
+    static MySQLContainer<?> mysql = new MySQLContainer<>(System.getProperty("test.mysql.image", "mysql:8.0.33"))
+            .withDatabaseName("testdb").withUsername("test").withPassword("test")
             .withCommand("--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci");
 
     private static EntityManagerFactory entityManagerFactory;

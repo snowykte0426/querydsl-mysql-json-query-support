@@ -36,6 +36,7 @@ subprojects {
 
     tasks.withType<Test> {
         useJUnitPlatform()
+        systemProperty("test.mysql.image", System.getProperty("test.mysql.image", "mysql:8.0.33"))
     }
 
     configure<MavenPublishBaseExtension> {
