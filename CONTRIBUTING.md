@@ -78,7 +78,7 @@ querydsl-mysql-json-query-support/
 - **JPA**: JPA/Hibernate integration
   - Delegates to Core module
   - Provides `JPAJsonFunctions` facade
-  - Includes `FunctionContributor` for Hibernate 6.4+
+  - Includes `FunctionContributor` for Hibernate 7.2+
 
 - **SQL**: QueryDSL SQL integration
   - Delegates to Core module
@@ -279,14 +279,14 @@ changes
 
 Our CI pipeline tests against multiple versions to ensure compatibility:
 
-- **Java**: 17, 21, 25
-- **Gradle**: 9.0.0, 9.2.1
-- **MySQL**: 8.0.33, 8.4, 9.2
-- **Spring Boot**: 3.5.16, 4.1.0
+- **Java**: 17, 21, 25, 27
+- **Gradle**: 9.0.0, 9.9.3
+- **MySQL**: 8.4, 9.7, 26.10
+- **Spring Boot**: 4.0.10 (oldest supported), 4.2.0 (latest)
 
-**Total**: 30 test combinations
+**Total**: 36 test combinations
 
-**Note**: Java 25 requires Gradle 9.2.1+, so incompatible combinations are excluded.
+**Note**: Gradle 9.0.0 cannot run on Java 25+, so those combinations are excluded.
 
 ### CI Checks
 
@@ -352,9 +352,9 @@ When reporting bugs, please include:
 
 ## Environment
 - Java: 17
-- Gradle: 9.2.1
-- MySQL: 8.0.33
-- QueryDSL: 7.1
+- Gradle: 9.9.3
+- MySQL: 8.4
+- QueryDSL: 7.8
 
 ## Code Sample
 ```java

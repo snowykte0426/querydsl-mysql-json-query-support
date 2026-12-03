@@ -3,7 +3,7 @@
 [![Maven Central](https://img.shields.io/badge/Maven%20Central-0.2.5-red.svg)]()
 [![JitPack](https://jitpack.io/v/snowykte0426/querydsl-mysql-json-query-support.svg)](https://jitpack.io/#snowykte0426/querydsl-mysql-json-query-support)
 [![Java: 17+](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://www.oracle.com/java/technologies/javase-jdk17-downloads.html)
-[![QueryDSL: 7.1](https://img.shields.io/badge/QueryDSL-7.1-blue.svg)](https://github.com/OpenFeign/querydsl)
+[![QueryDSL: 7.8](https://img.shields.io/badge/QueryDSL-7.8-blue.svg)](https://github.com/OpenFeign/querydsl)
 
 Type-safe MySQL JSON function support for QueryDSL SQL module.
 
@@ -33,7 +33,7 @@ The SQL module provides type-safe access to all 35 MySQL JSON functions through 
 - **`SqlJsonExpression`**: Fluent API wrapper for method chaining
 
 **Key Features**:
-- ✅ All 35 MySQL 8.0.17+ JSON functions
+- ✅ All 35 MySQL JSON functions (MySQL 8.4+)
 - ✅ Type-safe queries with compile-time checking
 - ✅ IDE autocompletion and refactoring support
 - ✅ Seamless integration with QueryDSL SQL
@@ -54,7 +54,7 @@ dependencies {
     implementation 'io.github.snowykte0426:querydsl-mysql-json-sql:0.2.5'
 
     // QueryDSL SQL (if not already included)
-    implementation 'io.github.openfeign.querydsl:querydsl-sql:7.1'
+    implementation 'io.github.openfeign.querydsl:querydsl-sql:7.8'
 
     // MySQL Connector
     implementation 'com.mysql:mysql-connector-j:8.2.0'
@@ -86,7 +86,7 @@ dependencies {
     <dependency>
         <groupId>io.github.openfeign.querydsl</groupId>
         <artifactId>querydsl-sql</artifactId>
-        <version>7.1</version>
+        <version>7.8</version>
     </dependency>
 
     <!-- MySQL Connector -->
@@ -649,7 +649,7 @@ Complete JavaDoc documentation is available inline with all classes. Each method
 **A:** Use QueryDSL SQL code generation:
 ```gradle
 dependencies {
-    implementation 'io.github.openfeign.querydsl:querydsl-sql-codegen:7.1'
+    implementation 'io.github.openfeign.querydsl:querydsl-sql-codegen:7.8'
 }
 ```
 
@@ -657,7 +657,7 @@ See [QueryDSL SQL documentation](http://querydsl.com/static/querydsl/latest/refe
 
 ### Q: What MySQL version is required?
 
-**A:** MySQL 8.0.17+ is required for all functions. Some functions (JSON_VALUE, JSON_OVERLAPS, MEMBER OF) require 8.0.21+.
+**A:** MySQL 8.4 or higher (8.4 LTS, 9.7 LTS, or a current Innovation release). End-of-life MySQL versions such as 8.0 are no longer tested.
 
 ### Q: How do I handle NULL values?
 

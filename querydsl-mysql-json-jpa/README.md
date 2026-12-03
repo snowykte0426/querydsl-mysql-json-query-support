@@ -3,7 +3,7 @@
 [![Maven Central](https://img.shields.io/badge/Maven%20Central-0.2.5-red.svg)]()
 [![JitPack](https://jitpack.io/v/snowykte0426/querydsl-mysql-json-query-support.svg)](https://jitpack.io/#snowykte0426/querydsl-mysql-json-query-support)
 [![Java: 17+](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://www.oracle.com/java/technologies/javase-jdk17-downloads.html)
-[![QueryDSL: 7.1](https://img.shields.io/badge/QueryDSL-7.1-blue.svg)](https://github.com/OpenFeign/querydsl)
+[![QueryDSL: 7.8](https://img.shields.io/badge/QueryDSL-7.8-blue.svg)](https://github.com/OpenFeign/querydsl)
 
 Seamlessly integrate MySQL JSON functions with QueryDSL JPA for type-safe JSON operations in your JPA entities.
 
@@ -42,11 +42,11 @@ dependencies {
     implementation("io.github.snowykte0426:querydsl-mysql-json-jpa:0.2.5")
 
     // Required dependencies (if not already included)
-    implementation("io.github.openfeign.querydsl:querydsl-jpa:7.1")
+    implementation("io.github.openfeign.querydsl:querydsl-jpa:7.8")
     implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
 
     // Annotation processor for Q-classes
-    annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.1:jakarta")
+    annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.8:jakarta")
     annotationProcessor("jakarta.persistence:jakarta.persistence-api:3.1.0")
 }
 ```
@@ -65,7 +65,7 @@ dependencies {
     <dependency>
         <groupId>io.github.openfeign.querydsl</groupId>
         <artifactId>querydsl-jpa</artifactId>
-        <version>7.1</version>
+        <version>7.8</version>
     </dependency>
     <dependency>
         <groupId>jakarta.persistence</groupId>
@@ -811,7 +811,7 @@ public class User {
 @Testcontainers
 class UserRepositoryTest {
     @Container
-    static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:8.0.33");
+    static MySQLContainer mysql = new MySQLContainer("mysql:8.4");
 
     @Test
     void testJsonQuery() {

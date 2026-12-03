@@ -4,10 +4,10 @@
 [![Maven Central](https://img.shields.io/badge/Maven%20Central-0.2.5-red.svg)](https://central.sonatype.com/artifact/io.github.snowykte0426/querydsl-mysql-json-jpa)
 [![JitPack](https://jitpack.io/v/snowykte0426/querydsl-mysql-json-query-support.svg)](https://jitpack.io/#snowykte0426/querydsl-mysql-json-query-support)
 [![Java: 17+](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://www.oracle.com/java/technologies/javase-jdk17-downloads.html)
-[![QueryDSL: 7.1](https://img.shields.io/badge/QueryDSL-7.1-blue.svg)](https://github.com/OpenFeign/querydsl)
-[![MySQL: 8.0.17+](https://img.shields.io/badge/MySQL-8.0.17%2B-blue.svg)](https://dev.mysql.com/doc/refman/8.0/en/json.html)
+[![QueryDSL: 7.8](https://img.shields.io/badge/QueryDSL-7.8-blue.svg)](https://github.com/OpenFeign/querydsl)
+[![MySQL: 8.4+](https://img.shields.io/badge/MySQL-8.4%2B-blue.svg)](https://dev.mysql.com/doc/refman/8.4/en/json.html)
 
-A QueryDSL extension library that enables type-safe, fluent method chaining for all MySQL 8.0.17+ JSON functions.
+A QueryDSL extension library that enables type-safe, fluent method chaining for all MySQL 8.4+ JSON functions.
 
 > **Warning**: This project is in early development. APIs are unstable and subject to change.
 
@@ -83,7 +83,7 @@ Choose only the modules you need:
 
 ### Built on OpenFeign QueryDSL
 
-Based on the actively maintained [OpenFeign QueryDSL](https://github.com/OpenFeign/querydsl) fork (version 7.1).
+Based on the actively maintained [OpenFeign QueryDSL](https://github.com/OpenFeign/querydsl) fork (version 7.8).
 
 ---
 
@@ -265,8 +265,8 @@ For detailed examples and documentation:
 ## Requirements
 
 - Java 17 or higher
-- MySQL 8.0.17 or higher
-- QueryDSL (OpenFeign fork) 7.1
+- MySQL 8.4 or higher
+- QueryDSL (OpenFeign fork) 7.8
 
 ---
 
@@ -275,10 +275,10 @@ For detailed examples and documentation:
 | Component   | Supported Versions   |
 |-------------|----------------------|
 | Java        | 17+                  |
-| MySQL       | 8.0.17+              |
-| QueryDSL    | 7.1 (OpenFeign fork) |
-| Hibernate   | 6.4.1+, 6.5.x, 7.x   |
-| Spring Boot | 3.x, 4.x             |
+| MySQL       | 8.4 LTS+             |
+| QueryDSL    | 7.8 (OpenFeign fork) |
+| Hibernate   | 7.2+                 |
+| Spring Boot | 4.0+                 |
 
 ---
 
@@ -293,11 +293,11 @@ For detailed examples and documentation:
 
 ### Q: Is this compatible with standard QueryDSL?
 
-**A**: Yes, this library extends QueryDSL and works alongside it. It uses OpenFeign QueryDSL 7.1 (maintained fork).
+**A**: Yes, this library extends QueryDSL and works alongside it. It uses OpenFeign QueryDSL 7.8 (maintained fork).
 
 ### Q: What MySQL versions are supported?
 
-**A**: MySQL 8.0.17+ is required for full JSON function support.
+**A**: MySQL 8.4 or higher (8.4 LTS, 9.7 LTS, or a current Innovation release). End-of-life MySQL versions such as 8.0 are no longer tested.
 
 ### Q: Can I mix JPA and SQL modules?
 

@@ -32,13 +32,13 @@ dependencies {
     implementation("io.github.snowykte0426:querydsl-mysql-json-jpa:0.2.5")
 
     // QueryDSL JPA
-    implementation("io.github.openfeign.querydsl:querydsl-jpa:7.1")
+    implementation("io.github.openfeign.querydsl:querydsl-jpa:7.8")
 
     // MySQL Driver
     runtimeOnly("com.mysql:mysql-connector-j")
 
     // Annotation Processor for Q-classes
-    annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.1:jakarta")
+    annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.8:jakarta")
     annotationProcessor("jakarta.persistence:jakarta.persistence-api:3.1.0")
 }
 ```
@@ -185,7 +185,7 @@ dependencies {
     implementation("io.github.snowykte0426:querydsl-mysql-json-sql:0.2.5")
 
     // QueryDSL SQL
-    implementation("io.github.openfeign.querydsl:querydsl-sql:7.1")
+    implementation("io.github.openfeign.querydsl:querydsl-sql:7.8")
 
     // MySQL Driver
     runtimeOnly("com.mysql:mysql-connector-j")
@@ -516,7 +516,7 @@ public class UserJdbcRepository {
 ### Testcontainers Setup
 
 ```java
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.mysql.MySQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.junit.jupiter.api.Test;
@@ -526,7 +526,7 @@ import org.junit.jupiter.api.Test;
 class UserRepositoryIntegrationTest {
 
     @Container
-    static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:8.0.33")
+    static MySQLContainer mysql = new MySQLContainer("mysql:8.4")
         .withDatabaseName("testdb")
         .withUsername("test")
         .withPassword("test");
@@ -790,7 +790,7 @@ mvn clean compile
 
 Ensure annotation processors are configured:
 ```kotlin
-annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.1:jakarta")
+annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.8:jakarta")
 annotationProcessor("jakarta.persistence:jakarta.persistence-api:3.1.0")
 ```
 
@@ -846,9 +846,9 @@ private String roleGenerated;
 ### Issue: MySQL version compatibility
 
 **Solution:**
-Ensure MySQL 8.0.17+ and enable JSON functions:
+Ensure MySQL 8.4+ and enable JSON functions:
 ```sql
-SELECT VERSION();  -- Should be 8.0.17 or higher
+SELECT VERSION();  -- Should be 8.4 or higher
 SHOW VARIABLES LIKE 'sql_mode';  -- Check for JSON support
 ```
 
@@ -860,7 +860,7 @@ SHOW VARIABLES LIKE 'sql_mode';  -- Check for JSON support
 - [Spring Data JPA Documentation](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
 - [QueryDSL Reference](http://querydsl.com/static/querydsl/latest/reference/html/)
 - [MySQL JSON Functions](https://dev.mysql.com/doc/refman/8.0/en/json-functions.html)
-- [Testcontainers Documentation](https://www.testcontainers.org/)
+- [Testcontainers Documentation](https://java.testcontainers.org/)
 
 ---
 
