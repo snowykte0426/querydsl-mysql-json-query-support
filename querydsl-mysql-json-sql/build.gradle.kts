@@ -7,38 +7,31 @@ dependencies {
     api(project(":querydsl-mysql-json-core"))
 
     // OpenFeign QueryDSL SQL (maintained fork)
-    api("io.github.openfeign.querydsl:querydsl-sql:7.1")
-
-    // MySQL Connector (compileOnly, users will provide their own)
-    compileOnly("com.mysql:mysql-connector-j:8.2.0")
+    api(libs.querydsl.sql)
 
     // JetBrains Annotations
-    compileOnly("org.jetbrains:annotations:24.1.0")
+    compileOnly(libs.jetbrains.annotations)
 
     // Testing
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     // Testcontainers for integration tests
-    testImplementation(platform("org.testcontainers:testcontainers-bom:1.20.4"))
-    testImplementation("org.testcontainers:testcontainers")
-    testImplementation("org.testcontainers:mysql")
-    testImplementation("org.testcontainers:junit-jupiter")
+    testImplementation(platform(libs.testcontainers.bom))
+    testImplementation(libs.testcontainers.core)
+    testImplementation(libs.testcontainers.mysql)
+    testImplementation(libs.testcontainers.junit.jupiter)
 
     // MySQL for Tests
-    testImplementation("com.mysql:mysql-connector-j:8.2.0")
+    testImplementation(libs.mysql.connector)
 
     // OpenFeign QueryDSL SQL Codegen
-    testImplementation("io.github.openfeign.querydsl:querydsl-sql-codegen:7.1")
+    testImplementation(libs.querydsl.sql.codegen)
 
     // Assertions
-    testImplementation("org.assertj:assertj-core:3.25.1")
+    testImplementation(libs.assertj.core)
 
     // HikariCP for connection pooling in tests
-    testImplementation("com.zaxxer:HikariCP:5.1.0")
-}
-
-tasks.test {
-    useJUnitPlatform()
+    testImplementation(libs.hikaricp)
 }

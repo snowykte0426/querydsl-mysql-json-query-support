@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.mysql.MySQLContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -25,7 +25,7 @@ import java.util.List;
  * <p>
  * This class provides:
  * <ul>
- * <li>MySQL 8.0.33 container with JSON support</li>
+ * <li>MySQL container (image from {@code test.mysql.image}, default 8.4)</li>
  * <li>Database connection management</li>
  * <li>Test schema initialization</li>
  * <li>Common test utilities</li>
@@ -42,12 +42,11 @@ import java.util.List;
 public abstract class AbstractJsonFunctionTest {
 
     /**
-     * MySQL container with version configured via system property (default:
-     * 8.0.33).
+     * MySQL container with version configured via system property (default: 8.4).
      */
     @Container
-    protected static final MySQLContainer<?> MYSQL_CONTAINER = new MySQLContainer<>(
-            DockerImageName.parse(System.getProperty("test.mysql.image", "mysql:8.0.33"))).withDatabaseName("testdb")
+    protected static final MySQLContainer MYSQL_CONTAINER = new MySQLContainer(
+            DockerImageName.parse(System.getProperty("test.mysql.image", "mysql:8.4"))).withDatabaseName("testdb")
             .withUsername("test").withPassword("test").withReuse(true)
             .waitingFor(Wait.forLogMessage(".*ready for connections.*", 2)).withStartupTimeout(Duration.ofSeconds(120));
 

@@ -2,66 +2,56 @@ plugins {
     `java-library`
 }
 
-val springBootVersion = providers.gradleProperty("springBootVersion").orElse("4.1.0")
+// Spring Boot version used for the JPA integration tests; CI overrides it with -PspringBootVersion.
+val springBootVersion = providers.gradleProperty("springBootVersion").orElse(libs.versions.spring.boot)
 
 dependencies {
     // Core module
     api(project(":querydsl-mysql-json-core"))
 
-    // OpenFeign QueryDSL JPA (maintained fork) - 7.1 already supports Jakarta
-    api("io.github.openfeign.querydsl:querydsl-jpa:7.1")
+    // OpenFeign QueryDSL JPA (maintained fork, Jakarta-based)
+    api(libs.querydsl.jpa)
 
     // Jakarta Persistence API
-    compileOnly("jakarta.persistence:jakarta.persistence-api:3.1.0")
+    compileOnly(libs.jakarta.persistence.baseline)
 
     // JetBrains annotations (for @Nullable)
-    compileOnly("org.jetbrains:annotations:24.1.0")
+    compileOnly(libs.jetbrains.annotations)
 
     // Spring Data JPA (for QuerydslRepositorySupport).
-    // Compile against the lowest supported Spring Data 3.x API; CI verifies Spring Boot 3.x and 4.x runtimes.
-    compileOnly("org.springframework.data:spring-data-jpa:3.2.1")
+    // Compile against the lowest supported Spring Data API; CI verifies the oldest and newest supported Boot lines.
+    compileOnly(libs.spring.data.jpa.baseline)
 
-    // MySQL Connector (compileOnly, users will provide their own)
-    compileOnly("com.mysql:mysql-connector-j:8.2.0")
-
-    // Hibernate (for FunctionContributor SPI)
-    compileOnly("org.hibernate.orm:hibernate-core:6.4.1.Final")
+    // Hibernate (for FunctionContributor SPI), lowest supported version
+    compileOnly(libs.hibernate.core.baseline)
 
     // Code Generation (for annotation processing)
-    annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.1:jakarta")
-    annotationProcessor("jakarta.persistence:jakarta.persistence-api:3.1.0")
+    annotationProcessor(variantOf(libs.querydsl.apt) { classifier("jakarta") })
+    annotationProcessor(libs.jakarta.persistence.baseline)
 
     // Test annotation processing (for Q-classes from test entities)
-    testAnnotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.1:jakarta")
-    testAnnotationProcessor("jakarta.persistence:jakarta.persistence-api:3.1.0")
+    testAnnotationProcessor(variantOf(libs.querydsl.apt) { classifier("jakarta") })
+    testAnnotationProcessor(libs.jakarta.persistence.baseline)
 
-    // Testing
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // Spring Boot BOM manages the test runtime (Hibernate, Jakarta Persistence, JUnit, ...)
+    // so each CI leg runs against the stack that Boot version actually ships.
+    testImplementation(platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion.get()}"))
+    testImplementation(libs.spring.boot.starter.data.jpa)
+    testImplementation(libs.spring.boot.starter.test)
+    testImplementation(libs.hibernate.core)
+    testImplementation(libs.jakarta.persistence)
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     // Testcontainers for integration tests
-    testImplementation(platform("org.testcontainers:testcontainers-bom:1.20.4"))
-    testImplementation("org.testcontainers:testcontainers")
-    testImplementation("org.testcontainers:mysql")
-    testImplementation("org.testcontainers:junit-jupiter")
+    testImplementation(platform(libs.testcontainers.bom))
+    testImplementation(libs.testcontainers.core)
+    testImplementation(libs.testcontainers.mysql)
+    testImplementation(libs.testcontainers.junit.jupiter)
 
     // MySQL for Tests
-    testImplementation("com.mysql:mysql-connector-j:8.2.0")
-
-    // Hibernate (for JPA integration tests)
-    testImplementation("org.hibernate.orm:hibernate-core:6.4.1.Final")
-    testImplementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
-
-    // Spring Boot (optional, for JPA integration tests)
-    testImplementation(platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion.get()}"))
-    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation(libs.mysql.connector)
 
     // Assertions
-    testImplementation("org.assertj:assertj-core:3.25.1")
-}
-
-tasks.test {
-    useJUnitPlatform()
+    testImplementation(libs.assertj.core)
 }

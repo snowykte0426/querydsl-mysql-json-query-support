@@ -11,7 +11,7 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.*;
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.mysql.MySQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SpringDataJPAIntegrationTest {
 
     @Container
-    static MySQLContainer<?> mysql = new MySQLContainer<>(System.getProperty("test.mysql.image", "mysql:8.0.33"))
+    static MySQLContainer mysql = new MySQLContainer(System.getProperty("test.mysql.image", "mysql:8.4"))
             .withDatabaseName("testdb").withUsername("test").withPassword("test")
             .withCommand("--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci");
 

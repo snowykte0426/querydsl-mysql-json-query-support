@@ -1,0 +1,52 @@
+[versions]
+querydsl = "7.8"
+jackson = "2.23.0"
+jetbrains-annotations = "26.1.0"
+logback = "1.5.38"
+# Main-code compile baselines: the stack of the oldest Spring Boot line still in
+# OSS support (currently Boot 4.0), so the published artifacts work across all
+# supported Boot versions.
+jakarta-persistence-baseline = "3.2.0"
+hibernate-baseline = "7.2.25.Final"
+spring-data-jpa-baseline = "4.0.9"
+# Test-only
+mysql-connector = "26.10.0"
+junit = "6.1.3"
+testcontainers = "2.0.5"
+assertj = "3.27.7"
+hikaricp = "7.1.0"
+spring-boot = "4.2.0"
+
+[libraries]
+querydsl-core = { module = "io.github.openfeign.querydsl:querydsl-core", version.ref = "querydsl" }
+querydsl-sql = { module = "io.github.openfeign.querydsl:querydsl-sql", version.ref = "querydsl" }
+querydsl-sql-codegen = { module = "io.github.openfeign.querydsl:querydsl-sql-codegen", version.ref = "querydsl" }
+querydsl-jpa = { module = "io.github.openfeign.querydsl:querydsl-jpa", version.ref = "querydsl" }
+querydsl-apt = { module = "io.github.openfeign.querydsl:querydsl-apt", version.ref = "querydsl" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+
+jakarta-persistence-baseline = { module = "jakarta.persistence:jakarta.persistence-api", version.ref = "jakarta-persistence-baseline" }
+hibernate-core-baseline = { module = "org.hibernate.orm:hibernate-core", version.ref = "hibernate-baseline" }
+spring-data-jpa-baseline = { module = "org.springframework.data:spring-data-jpa", version.ref = "spring-data-jpa-baseline" }
+
+mysql-connector = { module = "com.mysql:mysql-connector-j", version.ref = "mysql-connector" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
+testcontainers-core = { module = "org.testcontainers:testcontainers" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+testcontainers-mysql = { module = "org.testcontainers:testcontainers-mysql" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+hikaricp = { module = "com.zaxxer:HikariCP", version.ref = "hikaricp" }
+spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+hibernate-core = { module = "org.hibernate.orm:hibernate-core" }
+jakarta-persistence = { module = "jakarta.persistence:jakarta.persistence-api" }
+
+[plugins]
+maven-publish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
+spotless = { id = "com.diffplug.spotless", version = "8.12.0" }

@@ -13,7 +13,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.mysql.MySQLContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -44,8 +44,8 @@ import java.util.Map;
 public abstract class AbstractJPAJsonFunctionTest {
 
     @Container
-    protected static final MySQLContainer<?> mysql = new MySQLContainer<>(
-            DockerImageName.parse(System.getProperty("test.mysql.image", "mysql:8.0.33"))).withDatabaseName("json_test")
+    protected static final MySQLContainer mysql = new MySQLContainer(
+            DockerImageName.parse(System.getProperty("test.mysql.image", "mysql:8.4"))).withDatabaseName("json_test")
             .withUsername("test").withPassword("test")
             .withCommand("--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci")
             .waitingFor(Wait.forLogMessage(".*ready for connections.*", 2)).withStartupTimeout(Duration.ofSeconds(120));

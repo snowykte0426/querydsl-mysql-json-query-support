@@ -3,8 +3,8 @@ import com.vanniktech.maven.publish.DeploymentValidation
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 
 plugins {
-    id("com.vanniktech.maven.publish") version "0.36.0" apply false
-    id("com.diffplug.spotless") version "8.2.1" apply false
+    alias(libs.plugins.maven.publish) apply false
+    alias(libs.plugins.spotless) apply false
 }
 
 allprojects {
@@ -18,7 +18,7 @@ subprojects {
     apply(plugin = "com.diffplug.spotless")
 
     dependencies {
-        "testImplementation"("ch.qos.logback:logback-classic:1.4.14")
+        "testImplementation"(rootProject.libs.logback.classic)
     }
 
     configure<JavaPluginExtension> {
@@ -36,7 +36,7 @@ subprojects {
 
     tasks.withType<Test> {
         useJUnitPlatform()
-        systemProperty("test.mysql.image", System.getProperty("test.mysql.image", "mysql:8.0.33"))
+        systemProperty("test.mysql.image", System.getProperty("test.mysql.image", "mysql:8.4"))
     }
 
     configure<MavenPublishBaseExtension> {
@@ -84,7 +84,7 @@ subprojects {
         }
         kotlinGradle {
             target("*.kts", "gradle/**/*.kts")
-            ktlint("1.2.1")
+            ktlint("1.8.0")
             trimTrailingWhitespace()
             endWithNewline()
         }

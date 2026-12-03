@@ -4,38 +4,31 @@ plugins {
 
 dependencies {
     // OpenFeign QueryDSL Core (maintained fork)
-    api("io.github.openfeign.querydsl:querydsl-core:7.1")
+    api(libs.querydsl.core)
 
     // JetBrains Annotations
-    compileOnly("org.jetbrains:annotations:24.1.0")
-
-    // MySQL Connector (compileOnly, users will provide their own)
-    compileOnly("com.mysql:mysql-connector-j:8.2.0")
+    compileOnly(libs.jetbrains.annotations)
 
     // JSON Processing (for utilities)
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.16.1")
+    implementation(libs.jackson.databind)
 
     // Testing
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     // Testcontainers
-    testImplementation(platform("org.testcontainers:testcontainers-bom:1.20.4"))
-    testImplementation("org.testcontainers:testcontainers")
-    testImplementation("org.testcontainers:junit-jupiter")
-    testImplementation("org.testcontainers:mysql")
+    testImplementation(platform(libs.testcontainers.bom))
+    testImplementation(libs.testcontainers.core)
+    testImplementation(libs.testcontainers.junit.jupiter)
+    testImplementation(libs.testcontainers.mysql)
 
     // MySQL for Tests
-    testImplementation("com.mysql:mysql-connector-j:8.2.0")
+    testImplementation(libs.mysql.connector)
 
     // QueryDSL SQL for test infrastructure
-    testImplementation("io.github.openfeign.querydsl:querydsl-sql:7.1")
+    testImplementation(libs.querydsl.sql)
 
     // Assertions
-    testImplementation("org.assertj:assertj-core:3.25.1")
-}
-
-tasks.test {
-    useJUnitPlatform()
+    testImplementation(libs.assertj.core)
 }
