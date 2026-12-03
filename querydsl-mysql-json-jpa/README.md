@@ -1,6 +1,6 @@
 # QueryDSL MySQL JSON - JPA Module
 
-[![Maven Central](https://img.shields.io/badge/Maven%20Central-0.2.5-red.svg)]()
+[![Maven Central](https://img.shields.io/badge/Maven%20Central-0.3.0-red.svg)]()
 [![JitPack](https://jitpack.io/v/snowykte0426/querydsl-mysql-json-query-support.svg)](https://jitpack.io/#snowykte0426/querydsl-mysql-json-query-support)
 [![Java: 17+](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://www.oracle.com/java/technologies/javase-jdk17-downloads.html)
 [![QueryDSL: 7.8](https://img.shields.io/badge/QueryDSL-7.8-blue.svg)](https://github.com/OpenFeign/querydsl)
@@ -39,7 +39,7 @@ The JPA module provides seamless integration of MySQL JSON functions with QueryD
 
 ```kotlin
 dependencies {
-    implementation("io.github.snowykte0426:querydsl-mysql-json-jpa:0.2.5")
+    implementation("io.github.snowykte0426:querydsl-mysql-json-jpa:0.3.0")
 
     // Required dependencies (if not already included)
     implementation("io.github.openfeign.querydsl:querydsl-jpa:7.8")
@@ -58,7 +58,7 @@ dependencies {
     <dependency>
         <groupId>io.github.snowykte0426</groupId>
         <artifactId>querydsl-mysql-json-jpa</artifactId>
-        <version>0.2.5</version>
+        <version>0.3.0</version>
     </dependency>
 
     <!-- Required dependencies -->
